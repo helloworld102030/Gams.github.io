@@ -18,7 +18,7 @@ button{font:inherit;cursor:pointer}
 #captchaTop strong{display:block;font-size:21px;font-weight:500}
 #captchaTop small{display:block;margin-top:5px}
 #challengeText{font-size:15px;line-height:1.4;margin:12px 0}
-#tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+#tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
 .tileChoice{position:relative;border:0;padding:0;aspect-ratio:1;background:#ddd;overflow:hidden;outline:0}
 .tileChoice svg{display:block;width:100%;height:100%}
 .tileChoice.selected:after{content:"";position:absolute;inset:0;border:5px solid #4285f4;background:#4285f433}
@@ -44,10 +44,10 @@ h1{font-size:50pt;letter-spacing:3pt;margin:20px 0}
 <p id="hint">Go on. Press the button.</p>
 <div id="confetti"></div>
 <div id="captcha" aria-live="polite">
-<div id="captchaTop"><strong>Select all squares with</strong><small>Click verify once there are none left</small></div>
+<div id="captchaTop"><strong>Select all squares with</strong><small>Find every matching square</small></div>
 <div id="challengeText"></div>
 <div id="tiles"></div>
-<div id="captchaBottom"><span id="captchaNote">Complete the challenge to continue.</span><button id="verify" type="button">VERIFY</button></div>
+<div id="captchaBottom"><span id="captchaNote">Eight rounds. No hints.</span><button id="verify" type="button">VERIFY</button></div>
 </div>
 </section>
 <main id="home">
@@ -91,10 +91,10 @@ function newChallenge(){
  targetType=challenge.singular;
  challengeText.innerHTML='Select all squares with <strong>'+challenge.name+'</strong>.';
  selected.clear();answers=[];
- const targetCount=3+(round%2);
+ const targetCount=4+(round%4);
  const targetSlots=new Set();
- while(targetSlots.size<targetCount) targetSlots.add(Math.floor(Math.random()*9));
- for(let i=0;i<9;i++) answers.push(targetSlots.has(i)?targetType:(['hydrant','car','bus','bicycle','traffic light'].filter(x=>x!==targetType)[(i+round)%4]));
+ while(targetSlots.size<targetCount) targetSlots.add(Math.floor(Math.random()*16));
+ for(let i=0;i<16;i++) answers.push(targetSlots.has(i)?targetType:(['hydrant','car','bus','bicycle','traffic light'].filter(x=>x!==targetType)[(i+round)%4]));
  tiles.innerHTML='';
  answers.forEach((type,i)=>{
   const b=document.createElement('button');
@@ -103,7 +103,7 @@ function newChallenge(){
   b.addEventListener('click',()=>{if(selected.has(i)){selected.delete(i);b.classList.remove('selected')}else{selected.add(i);b.classList.add('selected')}});
   tiles.appendChild(b);
  });
- note.textContent='Challenge '+(round+1)+' of 3';
+ note.textContent='Challenge '+(round+1)+' of 8';
 }
 button.addEventListener('click',()=>{
  if(pressed)return;pressed=true;button.textContent='NICE';hint.textContent='That was satisfying.';
@@ -119,7 +119,7 @@ verify.addEventListener('click',()=>{
   return;
  }
  round++;
- if(round<3){note.textContent='Correct. One more challenge.';verify.disabled=true;setTimeout(()=>{verify.disabled=false;newChallenge()},700);return}
+ if(round<8){note.textContent='Correct. One more challenge.';verify.disabled=true;setTimeout(()=>{verify.disabled=false;newChallenge()},700);return}
  document.getElementById('gate').style.display='none';
  document.getElementById('home').style.display='block';
 });
