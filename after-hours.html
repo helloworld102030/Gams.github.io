@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b16">
+<title>Developer After Hours</title>
+<link rel="icon" href="img/gams-g.png">
+<style>
+:root{color-scheme:dark;--bg:#080b16;--panel:#11182b;--line:#263451;--text:#edf3ff;--muted:#98a8c7;--blue:#72a7ff;--cyan:#6fffe9;--pink:#ff76bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17294d 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#321b45 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(1050px,calc(100% - 32px));margin:auto;padding:48px 0 80px}a{color:var(--cyan)}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.tag{font:700 11px/1.2 ui-monospace,monospace;letter-spacing:2px;color:var(--cyan);text-transform:uppercase}.back{color:var(--muted);text-decoration:none}.hero{padding:65px 0 42px}.hero h1{font-size:clamp(42px,8vw,82px);line-height:.98;letter-spacing:-4px;margin:12px 0 18px}.gradient{background:linear-gradient(100deg,#fff 10%,#81b7ff 48%,#75ffe5);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:650px;color:var(--muted);font-size:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}.card{background:linear-gradient(145deg,#151f36ee,#0e1425ee);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 60px #0003}.card h2{margin:0 0 8px;font-size:21px}.muted{color:var(--muted)}.click-zone{display:grid;place-items:center;padding:24px 0 10px}.satisfy{position:relative;border:0;border-radius:999px;padding:20px 34px;color:#06121c;font-weight:900;font-size:18px;letter-spacing:.3px;background:linear-gradient(135deg,#8effe4,#75aaff);box-shadow:0 8px 0 #347c9c,0 15px 35px #58d9e855;cursor:pointer;transition:transform .12s,box-shadow .12s;user-select:none}.satisfy:hover{transform:translateY(-3px);box-shadow:0 11px 0 #347c9c,0 20px 42px #58d9e877}.satisfy:active,.satisfy.pressed{transform:translateY(6px) scale(.97);box-shadow:0 2px 0 #347c9c,0 5px 14px #58d9e855}.counter{font:800 42px ui-monospace,monospace;text-align:center;margin:8px 0 0}.counter-label{text-align:center;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:2px}.meter{height:9px;background:#263451;border-radius:99px;overflow:hidden;margin:18px 0 8px}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:inherit;transition:width .3s}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.smallbtn,.catlink{border:1px solid #405274;background:#1a2741;color:var(--text);padding:10px 14px;border-radius:10px;text-decoration:none;cursor:pointer;font:inherit}.smallbtn:hover,.catlink:hover{border-color:var(--cyan);background:#203451}.stage{height:130px;border-radius:14px;background:radial-gradient(circle at center,#24436a,#10192b 65%);display:grid;place-items:center;overflow:hidden;margin-top:14px}.orb{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#fff,var(--cyan));box-shadow:0 0 25px var(--cyan),0 0 65px #72a7ff;transition:transform .4s cubic-bezier(.2,1.8,.4,1)}.stage.pop .orb{transform:scale(2.2);}.secret{font:13px ui-monospace,monospace;color:#7e91b5;overflow-wrap:anywhere}.cat-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer{margin-top:30px;text-align:center;color:#647494;font-size:12px}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#e8fff9;color:#07151b;padding:12px 18px;border-radius:12px;font-weight:800;pointer-events:none;transition:.25s;box-shadow:0 10px 40px #0008}.toast.show{opacity:1;transform:translate(-50%,0)}button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:4px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span class="tag">GIZMO GAMES / UNLISTED AREA</span><a class="back" href="index.html">← Back to the games</a></div>
+<section class="hero"><div class="tag">You found the side door</div><h1><span class="gradient">Developer</span><br>After Hours.</h1><p>A little hidden corner of the site. No productivity. No rules. Just buttons that feel good to press, tiny experiments, and one very important cat.</p></section>
+<section class="grid">
+<article class="card">
+<div class="tag">Experiment 001 / tactile feedback</div><h2>The ridiculously satisfying button</h2><p class="muted">Press it. Watch the counter climb. Every tenth press unlocks a little celebration.</p>
+<div class="click-zone"><button class="satisfy" id="satisfy">PRESS ME</button></div>
+<div class="counter" id="count" aria-live="polite">0</div><div class="counter-label">satisfying presses</div>
+<div class="meter"><span id="progress"></span></div><div class="muted" id="milestone" style="text-align:center;font-size:13px">10 presses until the first milestone</div>
+<div class="controls"><button class="smallbtn" id="reset">Reset counter</button><button class="smallbtn" id="sound">Sound: off</button></div>
+</article>
+<article class="card">
+<div class="tag">Experiment 002 / visual physics</div><h2>The glow reactor</h2><p class="muted">Activate the reactor and watch the core pulse. It gets brighter every time.</p>
+<div class="stage" id="stage"><div class="orb"></div></div>
+<div class="controls"><button class="smallbtn" id="reactor">Activate reactor</button><button class="smallbtn" id="calm">Cool it down</button></div>
+<p class="secret" id="reactorStatus">CORE STATUS: IDLE</p>
+</article>
+<article class="card">
+<div class="tag">Experiment 003 / tiny secret</div><h2>Konami-ish mode</h2><p class="muted">Type the word <code>gizmo</code> anywhere on this page. There may be a surprise.</p>
+<p class="secret">KEYBOARD INPUT: LISTENING</p><p class="muted" id="secretStatus">Nothing suspicious happening here.</p>
+</article>
+<article class="card">
+<div class="tag">Experiment 004 / important research</div><h2>The cat corner</h2><p class="muted">The original cat HTML is still here, untouched. Open it in its own tab so the whole thing can do its thing.</p>
+<div class="cat-panel"><div><div style="font-size:30px">CAT.HTML</div><div class="secret">cat (1).html · original file</div></div><a class="catlink" href="cat%20(1).html" target="_blank" rel="noopener noreferrer">Open the cat page ↗</a></div>
+</article>
+</section>
+<div class="footer">You were not supposed to find this. (You absolutely were.)<br><a href="index.html">Return to Gizmo Games</a></div>
+</main><div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);let presses=0,reactorLevel=0,soundOn=false,audio;
+function toast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),1800)}
+function blip(freq=520,duration=.09){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(freq,audio.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.65,audio.currentTime+duration);g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.12,audio.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
+function update(){ $('count').textContent=presses.toLocaleString();$('progress').style.width=(presses%10)*10+'%';const left=10-presses%10;$('milestone').textContent=presses>0&&presses%10===0?'Milestone reached. Keep going.':left+' presses until the next milestone'}
+$('satisfy').addEventListener('click',()=>{presses++;update();$('satisfy').classList.add('pressed');setTimeout(()=>$('satisfy').classList.remove('pressed'),110);blip(360+Math.min(presses%10,9)*55);if(presses%10===0){toast('MILESTONE '+presses+' UNLOCKED');blip(880,.18)}});
+$('reset').addEventListener('click',()=>{presses=0;update();toast('Counter reset. Fresh start.')});
+$('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent='Sound: '+(soundOn?'on':'off');if(soundOn)blip(600)});
+$('reactor').addEventListener('click',()=>{reactorLevel=Math.min(reactorLevel+1,8);$('stage').classList.add('pop');setTimeout(()=>$('stage').classList.remove('pop'),420);$('stage').style.filter='brightness('+(1+reactorLevel*.12)+')';$('reactorStatus').textContent='CORE STATUS: '+(reactorLevel===8?'MAXIMUM OUTPUT':'CHARGING · '+reactorLevel+'/8');blip(300+reactorLevel*90);if(reactorLevel===8)toast('REACTOR AT MAXIMUM OUTPUT')});
+$('calm').addEventListener('click',()=>{reactorLevel=0;$('stage').style.filter='';$('reactorStatus').textContent='CORE STATUS: IDLE';toast('Reactor cooled down')});
+let typed='';document.addEventListener('keydown',e=>{if(e.key.length===1){typed=(typed+e.key.toLowerCase()).slice(-5);if(typed==='gizmo'){$('secretStatus').textContent='ACCESS GRANTED. You are officially a Gizmo. Nice typing.';toast('SECRET FOUND');document.body.style.backgroundColor='#102c36';blip(990,.2)}}});
+</script>
+</body></html>
