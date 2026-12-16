@@ -17,7 +17,7 @@ button{font:inherit;cursor:pointer}
 #captchaTop{background:#4285f4;color:white;padding:13px;margin:-14px -14px 13px}
 #captchaTop strong{display:block;font-size:21px;font-weight:500}
 #captchaTop small{display:block;margin-top:5px}
-#challengeText{font-size:15px;line-height:1.4;margin:12px 0}
+#challengeText{font-size:15px;line-height:1.4;margin:12px 0}\n#mathAnswer{width:100%;padding:12px;border:1px solid #aaa;font-size:18px;margin-top:14px}\n.mathBox{background:#f4f6f8;border:1px solid #d7dce2;border-radius:6px;padding:14px;margin-top:12px;font-family:Georgia,serif;font-size:18px;line-height:1.8;overflow-wrap:anywhere}\n.mathWarning{font-family:Arial,sans-serif;font-size:12px;color:#666;margin-top:10px}
 #tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
 .tileChoice{position:relative;border:0;padding:0;aspect-ratio:1;background:#ddd;overflow:hidden;outline:0}
 .tileChoice svg{display:block;width:100%;height:100%}
@@ -69,7 +69,7 @@ const tiles=document.getElementById('tiles');
 const challengeText=document.getElementById('challengeText');
 const note=document.getElementById('captchaNote');
 const verify=document.getElementById('verify');
-let pressed=false, round=0, targetType='traffic light', selected=new Set(), answers=[];
+let pressed=false, round=0, targetType='traffic light', selected=new Set(), answers=[], mathInput=null;
 const challenges=[
  {name:'traffic lights',singular:'traffic light'},
  {name:'buses',singular:'bus'},
